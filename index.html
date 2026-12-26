@@ -1,0 +1,576 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zehro — Android Developer &amp; Creator of Another Phase</title>
+  <meta name="description" content="Personal site of zehro: Android developer since 2010 with Windows Mobile roots, and creator of Another Phase, a local-first Android training and habit app.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-subtle: #f4f0ea;
+      --border: #e5e0d8;
+      --text: #1c1b1f;
+      --muted: #5a5652;
+      --accent: #e55447;
+      --accent-hover: #cc3f33;
+      --accent-on: #ffffff;
+      --pill-bg: #ffeae8;
+      --pill-text: #8f251c;
+      --green-bg: #e4f6ec;
+      --green-text: #0f5a36;
+      --shadow: 0 8px 28px rgba(28, 27, 31, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121216;
+        --surface: #1e1e25;
+        --surface-subtle: #262630;
+        --border: #2f2f39;
+        --text: #f3f1ed;
+        --muted: #b4b0a8;
+        --accent: #ff6f60;
+        --accent-hover: #ff8578;
+        --accent-on: #190d0c;
+        --pill-bg: #3b2020;
+        --pill-text: #ffb4ab;
+        --green-bg: #173628;
+        --green-text: #95e8bc;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 20px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 8px 4px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.015em;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #17171d;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    @media (min-width: 680px) {
+      .hero { padding: 48px 48px; }
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.4vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 680px;
+    }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 24px;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .trust-pill.green {
+      background: var(--green-bg);
+      border-color: transparent;
+      color: var(--green-text);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-on);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section {
+      margin-top: 32px;
+    }
+    .section-header {
+      margin-bottom: 16px;
+    }
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.48rem;
+      letter-spacing: -0.015em;
+    }
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .release-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 680px) {
+      .release-card { padding: 34px 36px; }
+    }
+    .release-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 680px) {
+      .release-top {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+    .app-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #21212a 0%, #121218 100%);
+      border: 1px solid rgba(255, 111, 96, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .release-top h3 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+    }
+    .release-top p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+    .card li {
+      margin-bottom: 5px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 680px) {
+      .timeline { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 680px) {
+      .tier-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .tier-card.pro {
+      border-color: var(--accent);
+    }
+    .tier-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tier-title h3 {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+    .tier-card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 0.93rem;
+    }
+    .tier-card li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 24px;
+      font-size: 0.94rem;
+    }
+    a { color: var(--accent); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 240 240" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="nav-coral" x1="115" y1="8" x2="210" y2="215" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF8A7A"/>
+                <stop offset="50%" stop-color="#FF6F60"/>
+                <stop offset="100%" stop-color="#D63626"/>
+              </linearGradient>
+              <linearGradient id="nav-white" x1="105" y1="70" x2="30" y2="215" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#DDD9D4"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#nav-coral)" d="M115,8 L188,126 L175,155 L113,54 L64,96 Z"/>
+            <path fill="url(#nav-white)" d="M107,70 L179,186 L150,186 L98,106 L40,212 L8,212 L57,114 Z"/>
+            <path fill="url(#nav-white)" d="M94,148 L124,148 L68.5,212 L40.5,212 Z"/>
+            <path fill="url(#nav-coral)" d="M183,109 C222,114 240,154 223,190 C214,208 195,220 172,232 L180,215 C151,217 127,199 123,174 C134,196 158,205 183,200 C214,193 226,156 208,128 C201,118 192,112 183,109 Z"/>
+          </svg>
+        </span>
+        <span>zehro</span>
+      </a>
+      <div class="nav-links">
+        <a href="#another-phase">Another Phase</a>
+        <a href="#about">Background</a>
+        <a href="#free-vs-pro">Free &amp; Pro</a>
+        <a href="anotherphase.html">App Page</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Android Developer Since 2010 · Windows Mobile Roots</span>
+      <h1>zehro</h1>
+      <p class="hero-sub">
+        Independent mobile engineer building fast, calm, local-first software for Android. After more than 15 years on Android—and years of Windows Mobile development before that—I recently released <strong>Another Phase</strong>.
+      </p>
+
+      <div class="trust-pills">
+        <span class="trust-pill green">Android Dev Since 2010</span>
+        <span class="trust-pill">Windows Mobile Background</span>
+        <span class="trust-pill">Latest Release: Another Phase</span>
+        <span class="trust-pill">Offline-First &amp; No Ads</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.zehro.strength" rel="noopener noreferrer">
+          Get Another Phase on Google Play
+        </a>
+        <a class="btn btn-secondary" href="anotherphase.html">Explore Another Phase</a>
+        <a class="btn btn-secondary" href="mailto:anotherphasesupport@gmail.com">Contact zehro</a>
+      </div>
+    </header>
+
+    <section id="another-phase">
+      <div class="section-header">
+        <h2>Latest Release: Another Phase</h2>
+        <p>Phased workout programs, 75-day daily accountability challenges, Glance widgets, Health Connect sync, and body transformation proof in one Android app (<code>com.zehro.strength</code>).</p>
+      </div>
+
+      <div class="release-card">
+        <div class="release-top">
+          <div class="app-emblem" aria-hidden="true">
+            <svg viewBox="0 0 240 240" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="app-coral" x1="115" y1="8" x2="210" y2="215" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF8A7A"/>
+                  <stop offset="50%" stop-color="#FF6F60"/>
+                  <stop offset="100%" stop-color="#D63626"/>
+                </linearGradient>
+                <linearGradient id="app-white" x1="105" y1="70" x2="30" y2="215" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#DDD9D4"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#app-coral)" d="M115,8 L188,126 L175,155 L113,54 L64,96 Z"/>
+              <path fill="url(#app-white)" d="M107,70 L179,186 L150,186 L98,106 L40,212 L8,212 L57,114 Z"/>
+              <path fill="url(#app-white)" d="M94,148 L124,148 L68.5,212 L40.5,212 Z"/>
+              <path fill="url(#app-coral)" d="M183,109 C222,114 240,154 223,190 C214,208 195,220 172,232 L180,215 C151,217 127,199 123,174 C134,196 158,205 183,200 C214,193 226,156 208,128 C201,118 192,112 183,109 Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Every Phase Defines You</h3>
+            <p>Built for Android 12+ phones, tablets, and foldables—with Room SQLite local storage, zero developer servers, no accounts, and no ads.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="card-kicker">Programs &amp; Logging</span>
+            <h3>Phased Training &amp; Precision Tracking</h3>
+            <ul>
+              <li>5 starter programs free; 18 curated Program Library plans; 528-exercise offline catalog with muscle diagrams.</li>
+              <li>On-device Smart Program Generator (Gemini Nano where supported, plus deterministic offline fallback).</li>
+              <li>Supersets, circuits, dual rest timers, RPE/RIR logging, PR badges, and barbell plate setups.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-kicker">Habits, Proof &amp; Privacy</span>
+            <h3>Challenges, Widgets &amp; Resilience</h3>
+            <ul>
+              <li>Iron 75, Core 75, Balanced 75, and 30-Day 10K Steps presets, daily journal, and Glance home screen widgets.</li>
+              <li>3:4 guided progress photos, 13 tape &amp; 9 caliper sites, PDF/PNG Phase Reports, and Sick &amp; Recovery Mode.</li>
+              <li>Health Connect integration, biometric Privacy Vault (Pro), local <code>.apbackup</code>, and Drive AppData backup.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-header">
+        <h2>Mobile Engineering Background</h2>
+        <p>A practical approach to UI responsiveness, battery life, offline reliability, and user ownership shaped across two eras of mobile.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="card">
+          <span class="card-kicker">Early Era</span>
+          <h3>Windows Mobile</h3>
+          <p>Cut my teeth on constrained hardware, stylus-first layouts, explicit memory management, and apps that had to work reliably without constant connectivity.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-kicker">2010 – Present</span>
+          <h3>Android Development</h3>
+          <p>Over 15 years shipping Android apps across evolving form factors—from early SDKs to modern Jetpack tooling, Room, Glance widgets, CameraX, and Health Connect.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-kicker">Philosophy</span>
+          <h3>Local-First &amp; Respectful</h3>
+          <p>No dark patterns, no ad SDKs, and no forced accounts. Core tracking stays free forever, and exports remain in your hands even if Pro lapses.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="free-vs-pro">
+      <div class="section-header">
+        <h2>Another Phase: Free &amp; Pro</h2>
+        <p>Start with the free core and upgrade to Pro (Monthly, Annual with 7-day trial, or one-time Lifetime) only if you want deeper automation and scale.</p>
+      </div>
+
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div class="tier-title">
+            <h3>Free Forever</h3>
+            <span class="trust-pill green">$0</span>
+          </div>
+          <ul>
+            <li>Unlimited workout logging, 528 exercises &amp; 5 starter programs</li>
+            <li>1 active daily challenge + Quick Hydration widget</li>
+            <li>RPE/RIR, plate calculator, 30D trends &amp; 2 measurement/assessment check-ins</li>
+            <li>Health Connect workout export, Basic Recovery Mode &amp; local <code>.apbackup</code></li>
+          </ul>
+        </div>
+
+        <div class="tier-card pro">
+          <div class="tier-title">
+            <h3>Another Phase Pro</h3>
+            <span class="badge" style="margin:0;">Monthly · Annual · Lifetime</span>
+          </div>
+          <ul>
+            <li>All 18 library programs &amp; up to 3 concurrent active programs/challenges</li>
+            <li>Two-way Health Connect sync &amp; My Phases Hub with PDF/PNG reports</li>
+            <li>Ghost overlays, MP4 timelapses, Privacy Vault &amp; full Lifter Intelligence</li>
+            <li>Encrypted Google Drive Auto-Backup &amp; JSON sharing</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Documentation &amp; Legal:</strong> Full app overview on <a href="anotherphase.html">anotherphase.html</a>, <a href="privacy.html">Privacy Policy</a> (including Health Connect Limited Use &amp; Drive <code>drive.appdata</code> disclosures), and <a href="terms.html">Terms of Service</a>.
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>zehro</strong> · Creator of <strong>Another Phase</strong> (<code>com.zehro.strength</code>) · <a href="mailto:anotherphasesupport@gmail.com">AnotherPhaseSupport@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="anotherphase.html">Another Phase</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+
+```
